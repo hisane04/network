@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #container{
+            margin: auto;
+            width: 1266px;
+            display: flex;
+
+            flex-wrap: wrap;
+        }
+         header{
+            height: 176px;
+            width: inherit;
+        }
+
+        nav{
+            height: 780px;
+            width: 209px;
+        }
+        section{
+            height: 780px;
+            width: 1057px;
+           
+        }
+        footer{
+            height: 169px;
+            width: inherit;
+
+        }
+        #banner1{
+            position: absolute;
+            left: 0;
+
+            top: 0;
+
+            z-index: 50;
+        }
+        #banner2{
+            position: fixed;
+            right: 0;
+
+            top: 0;
+        }
+        #ad{
+           position:absolute;
+
+            top:50px;
+            z-index: 60;
+
+            left: 475px;
+            box-shadow: 0 0 12px black;
+        }
+        #ad>span{
+            background-color: palevioletred;
+            color: red;
+            font-size: 1.5rem;
+            font-weight: 900;
+            padding: 5px;
+
+            cursor: pointer;
+        }
+        .hide{
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="container">
+        <header><img src="top.jpg"></header>
+        <nav><img src="left.jpg"></nav>
+        <section><img src="right.jpg"></section>
+        <footer><img src="bottom.jpg"></footer>
+
+        <div id="ad">
+            <span onclick="setHidden()">&times;</span><br>
+            <img src="ad.jpg" >
+        </div>
+    </div>
+    <img src="banner1.jpg" id="banner1">
+    <img src="banner2.jpg" id="banner2">
+
+    <script>
+        function setHidden(){
+            var id = document.getElementById("ad")
+            //ad.style.display ="none"; //在js寫css
+
+            ad.className ="hide";
+        }
+    </script>
+    
+</body>
+</html>

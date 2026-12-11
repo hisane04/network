@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+            --vol-thumb-appearance: none;
+            --vol-thumb-background-color: rgb(0, 0, 0);
+            --vol-thumb-height: 20px;
+            --vol-thumb-width: 25px;
+            --vol-thumb-border: 2px solid rgb(255, 255, 255);
+            --vol-thumb-border-radius: 3px;
+
+            --progress-appearance: none;
+            --progress-width: 5px;
+            --progress-height: 5px;
+            --progress-background-color: rgb(197, 7, 0);
+            --progress-border-radius: 50%;
+            --progress-transition: 0.5s;
+            --progress-hover-width: 15px;
+            --progress-hover-height: 15px;
+        }
+
+
+
+        #controlPanel {
+            border: 1px solid black;
+            width: 600px;
+            height: 250px;
+            padding: 20px;
+            margin: auto;
+            border-radius: 5px;
+        }
+
+        #controlPanel>div {
+            margin-bottom: 20px;
+        }
+
+        #funButton>span {
+            box-shadow: 0 0 3px black;
+            padding: 5px;
+            cursor: pointer;
+            font-family: webdings;
+            font-size: 3rem;
+        }
+
+        #volControl>button {
+            border-radius: 50%;
+        }
+
+        #volControl>input[type="text"] {
+            width: 30px;
+            background-color: black;
+            color: yellow;
+            text-align: center;
+        }
+
+        #volRangeBar {
+            appearance: none;
+            /*  background-color: rgb(197, 196, 196); */
+            /*  background: linear-gradient(to right, orange 80%, rgb(197, 196, 196) 20%); */
+            height: 10px;
+            border: 1px solid gray;
+            width: 80%;
+        }
+
+        #volRangeBar::-webkit-slider-thumb {
+            appearance: var(--vol-thumb-appearance);
+            background-color: var(--vol-thumb-background-color);
+            height: var(--vol-thumb-height);
+            width: var(--vol-thumb-width);
+            border: var(--vol-thumb-border);
+            border-radius: var(--vol-thumb-radius);
+        }
+
+        #volRangeBar::-moz-range-thumb {
+            appearance: var(--vol-thumb-appearance);
+            background-color: var(--vol-thumb-background-color);
+            height: var(--vol-thumb-height);
+            width: var(--vol-thumb-width);
+            border: var(--vol-thumb-border);
+            border-radius: var(--vol-thumb-radius);
+        }
+
+        #infoPanel {
+            text-align: center;
+        }
+
+        #volRangeBar {
+            appearance: none;
+            width: 82%;
+            border: 1px solid gray;
+            height: 10px;
+            background-color: lightgray;
+            /*    background: linear-gradient(to right, orange  80% , lightgray 20%); */
+
+        }
+
+        #volRangeBar::-webkit-slider-thumb {
+            appearance: var(--vol-thumb-appearance);
+            background-color: var(--vol-thumb-background-color);
+            width: var(--vol-thumb-width);
+            height: var(--vol-thumb-height);
+            border-radius: var(--vol-thumb-border-radius);
+            border: var(--vol-thumb-border);
+        }
+
+        #cvolRangeBar::-moz-range-thumb {
+            appearance: var(--vol-thumb-appearance);
+            background-color: var(--vol-thumb-background-color);
+            width: var(--vol-thumb-width);
+            height: var(--vol-thumb-height);
+            border-radius: var(--vol-thumb-border-radius);
+            border: var(--vol-thumb-border);
+        }
+
+        #progressBar {
+            appearance: none;
+            width: 100%;
+            height: 5px;
+            background-color: rgb(237, 188, 243);
+            margin-bottom: 20px;
+        }
+
+        #progressBar::-webkit-slider-thumb {
+            appearance: var(--progress-appearance);
+            background-color: var(--progress-background-color);
+            width: var(--progress-width);
+            height: var(--progress-height);
+        }
+
+        #progressBar::-webkit-slider-thumb:hover {
+            width: var(--progress-hover-width);
+            height: var(--progress-hover-height);
+            border-radius: var(--progress-border-radius);
+            transition: var(--progress-transition);
+        }
+
+        #progressBar::-moz-range-thumb {
+            appearance: var(--progress-appearance);
+            background-color: var(--progress-background-color);
+            width: var(--progress-width);
+            height: var(--progress-height);
+        }
+
+        #progressBar::-moz-range-thumb:hover {
+            width: var(--progress-hover-width);
+            height: var(--progress-hover-height);
+            border-radius: var(--progress-border-radius);
+            transition: var(--progress-transition);
+        }
+    </style>
+</head>
+<body>
+    
+
+    <audio src="music/rain.mp3" controls id="myAudio"></audio>
+   <hr>
+
+    <div id="controlPanel">
+
+        <div id="funButton">
+            <span onclick="playAudio()" id="btnPlay">4</span>
+            <span onclick="stopAudio()">&lt;</span>
+            <span onclick="">9</span>
+            <span onclick="changeTime(-5)">7</span>
+            <span onclick="changeTime(5)">8</span>
+            <span onclick="">:</span>
+            <span onclick="setMute()">V</span>
+        </div>
+        <div id="volControl">
+            <input type="range" id="volRangeBar" max="100" oninput="setVolumeByRangeBar()">
+            <button onclick="setVolume(-1)">-</button>
+            <button onclick="setVolume(1)">+</button>
+            <input type="text" readonly id="volInfo" value="80">
+        </div>
+        <input type="range" id="progressBar" value="0" oninput="setMusicTime()">
+        <div id="infoPanel">
+            <span>00:00/00:00</span>
+            <br>
+            <span>請按播放鍵</span>
+        </div>
+        <select id="musicList" onchange="changeMusic()">
+            <option value="music/nothing.mp3">Nothing Ganna Change My Love For You</option>
+            <option value="music/moon.mp3">五月天-私奔到月球</option>
+            <option value="music/airball.mp3">周杰倫-告白汽球</option>
+            <option value="music/elysees.mp3">Elysees</option>
+            <option value="music/rain.mp3">Rhythm Of The Rain</option>
+            <option value="music/travel.mp3">校長-帶你去旅行</option>
+
+        </select>
+    </div>
+
+    <script>
+        var myAudio = document.getElementById("myAudio");
+        var btnPlay = document.getElementById("btnPlay");
+        var volInfo = document.getElementById("volInfo");
+        var volRangeBar = document.getElementById("volRangeBar");
+        var infoPanel = document.getElementById("infoPanel");
+        var progressBar = document.getElementById("progressBar");
+        var musicList = document.getElementById("musicList");
+
+
+        var infoText = infoPanel.children[2];
+        var infoTime = infoPanel.children[0];
+
+        //console.log(infoText);
+
+        var s = 1000;
+
+
+
+        setInitVolume(); //呼叫設定初始音量函數
+
+        //myAudio.volume = 0.8;  //預設音量
+
+        function changeMusic() {
+             //console.log(musicList.children[musicList.selectedIndex].value);
+
+            //musicList.children[musicList.selectedIndex]
+
+            myAudio.src = musicList.children[musicList.selectedIndex].value;
+          
+            myAudio.load();
+            if (btnPlay.innerHTML == ";") {
+                
+                myAudio.onload=playAudio();
+
+            }
+        }
+
+
+
+        function setMusicTime() {
+            myAudio.currentTime = progressBar.value / s;
+        }
+
+
+
+        //取得時間格式
+        function getTimeFormat(t) {
+
+            var min = Math.floor(t / 60);
+            var sec = Math.floor(t) % 60;
+
+            min = min < 10 ? "0" + min : min;
+            sec = sec < 10 ? "0" + sec : sec;
+
+            return min + ":" + sec;
+
+        }
+
+        //更新播放時間與進度
+        function updateAudioInfo() {
+            var duration = Number.isFinite(myAudio.duration) ? myAudio.duration : 0;
+            infoTime.innerHTML = getTimeFormat(myAudio.currentTime) + "/" + getTimeFormat(duration);
+            progressBar.max = duration * s;
+            progressBar.value = myAudio.currentTime * s;
+
+            var w = duration > 0 ? myAudio.currentTime / duration * 100 : 0;
+            progressBar.style.background = `linear-gradient(to right, rgb(197, 7, 0) ${w}% , rgb(236,235,234) ${w}%)`;
+        }
+
+        myAudio.addEventListener("loadedmetadata", updateAudioInfo);
+        myAudio.addEventListener("timeupdate", updateAudioInfo);
+
+        //設定初始音量
+        function setInitVolume() {
+            volRangeBar.value = volInfo.value;
+            setVolumeByRangeBar();
+        }
+
+        //用RangeBar調音量
+        function setVolumeByRangeBar() {
+            myAudio.volume = volRangeBar.value / volRangeBar.max;
+            volInfo.value = volRangeBar.value;
+
+            volRangeBar.style.background = `linear-gradient(to right, orange ${volRangeBar.value}%, rgb(197, 196, 196) ${volRangeBar.value}%)`;
+
+        }
+
+        //用按鈕調音量
+        function setVolume(v) {
+            volRangeBar.value = parseInt(volRangeBar.value) + v;
+            setVolumeByRangeBar();
+
+            /*  myAudio.volume = myAudio.volume + v / 100;
+ 
+             volInfo.value = Math.floor(myAudio.volume * 100); */
+        }
+
+        //設定靜音
+        function setMute() {
+
+            myAudio.muted = !myAudio.muted;
+        }
+
+
+        //快轉及倒轉功能
+        function changeTime(s) {
+            myAudio.currentTime += s;
+        }
+
+        /*  //倒轉功能
+         function backward() {
+             myAudio.currentTime -= 5;
+         }
+ 
+         //快轉功能
+         function forward() {
+             myAudio.currentTime +=5;
+         } 
+
+        //倒轉功能
+        function backward() {
+            myAudio.currentTime -= 5;
+        }
+
+        */
+        //停止音樂功能
+        function stopAudio() {
+            pauseAudio();
+            myAudio.currentTime = 0;
+            infoText.innerHTML = "音樂停止";
+        }
+
+
+        //toggle play and pause
+
+        //播放音樂功能
+        async function playAudio() {
+            try {
+                await myAudio.play();
+                btnPlay.innerHTML = ";";
+                btnPlay.onclick = pauseAudio;
+                infoText.innerHTML = "播放音樂";
+            } catch (error) {
+                infoText.innerHTML = "無法播放音樂，請確認音檔是否存在";
+                console.error("播放音樂失敗：", error);
+            }
+        }
+
+        //暫停音樂功能
+        function pauseAudio() {
+            myAudio.pause();
+            btnPlay.innerHTML = "4";
+            btnPlay.onclick = playAudio;
+            infoText.innerHTML = "音樂暫停";
+        } 
+
+    </script>
+
+     <script src="js/22Player.js"></script>
+</body>
+</html>

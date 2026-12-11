@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+
+    <div>
+        <table id="myData" class="table table-hover table-striped">
+            <thead>
+                <tr>
+                    <th>晶片號碼</th>
+                    <th>寵物名</th>
+                    <th>寵物別</th>
+                    <th>性別</th>
+                    <th>品種</th>
+                    <th>毛色</th>
+                    <th>外觀</th>
+                    <th>特徵</th>
+                    <th>遺失時間</th>
+                    <th>遺失地點</th>
+                    <th>飼主姓名</th>
+                    <th>連絡電話</th>
+                    <th>EMail</th>
+                    <th>PICTURE</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="11">
+                        <div class="d-flex align-items-center">
+                            <strong role="status">Loading...</strong>
+                            <div class="spinner-border ms-auto" aria-hidden="true"></div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js"></script>
+    <script>
+
+        // $('#text').load("https://data.moa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx");
+
+        /*{
+            "晶片號碼": "900138001066382",
+            "寵物名": "啾咪",
+            "寵物別": "貓",
+            "性別": "公",
+            "品種": "混種貓",
+            "毛色": "橘白色",
+            "外觀": "短毛",
+            "特徵": "名門街 背黃 肚白",
+            "遺失時間": "2026/11/13",
+            "遺失地點": "苗栗縣苗栗市福麗里28?名門街3-5號",
+            "飼主姓名": "吳 先生/小姐",
+            "連絡電話": "0933054753",
+            "EMail": "k046181@yahoo.com.tw",
+            "PICTURE": "https://www.pet.gov.tw/XMLRequest/PET_PIC.ashx?File_No=L1736722026111301"
+        },*/
+        
+        $.ajax({
+            type: "get",  //Rest 操作 , get, post, put, delete
+            url: "https://data.moa.gov.tw/Service/OpenData/TransService.aspx?UnitId=IFJomqVzyB0i&$top=1000&$skip=0",
+
+            success: function (data) {
+                console.log(data);
+                let result = "";
+                for (let item of data) {
+                    result +=
+                        `
+                <tr>
+                    <td>${item.晶片號碼}</td>
+                    <td>${item.寵物名}</td>
+                    <td>${item.寵物別}</td>
+                    <td>${item.性別}</td>
+                    <td>${item.品種}</td>
+                    <td>${item.毛色}</td>
+                    <td>${item.外觀}</td>
+                    <td>${item.特徵}</td>
+                    <td>${item.遺失時間}</td>
+                    <td>${item.遺失地點}</td>
+                    <td>${item.飼主姓名}</td>
+                    <td>${item.連絡電話}</td>
+                    <td>${item.EMail}</td>
+                    <td>${item.PICTURE}</td>
+                </tr>
+                `
+                }
+
+                $('#myData>tbody').html(result);
+
+
+
+
+
+
+            }
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
